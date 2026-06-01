@@ -1,0 +1,170 @@
+Файл: style.css - ПОЛНЫЙ РАЗБОР КАЖДОЙ СТРОЧКИ
+
+1. СБРОС СТИЛЕЙ (обнуление стандартных отступов браузера)
+* { margin: 0; - убирает внешние отступы
+padding: 0; - убирает внутренние отступы
+box-sizing: border-box; } - ширина = padding + border
+
+2. ОФОРМЛЕНИЕ СТРАНИЦЫ
+body { 
+font-family: Arial, sans-serif; - шрифт
+background: #1a1a2e; - темно-синий фон страницы
+min-height: 100vh; - высота на весь экран
+display: flex; - включает флекс
+justify-content: center; - центрирует по горизонтали
+align-items: center; - центрирует по вертикали
+padding: 20px; } - отступы от краев
+
+3. БЕЛАЯ КАРТОЧКА ВИКТОРИНЫ
+.quiz-container { 
+background: white; - белый фон
+border-radius: 10px; - скругление углов
+box-shadow: 0 0 10px rgba(0,0,0,0.2); - тень
+width: 100%; - ширина 100%
+max-width: 600px; - максимум 600px
+padding: 25px; } - внутренние отступы
+
+4. ПРОГРЕСС-БАР (СЕРАЯ ПОДЛОЖКА)
+.progress-bar-container { 
+width: 100%; - ширина 100%
+height: 10px; - высота 10 пикселей
+background-color: #e0e0e0; - серый цвет подложки
+border-radius: 5px; - скругление
+margin-bottom: 20px; - отступ снизу
+overflow: hidden; } - скрывает лишнее
+
+5. ПРОГРЕСС-БАР (ЗАПОЛНЯЕМАЯ ЧАСТЬ)
+.progress-bar { 
+width: 0%; - начальная ширина 0%
+height: 100%; - высота 100% от родителя
+background-color: #e94560; - розовый цвет заполнения
+transition: width 0.3s ease; } - плавная анимация
+
+6. ЗАГОЛОВОК С НОМЕРОМ ВОПРОСА
+.question-header { 
+margin-bottom: 15px; - отступ снизу
+font-size: 14px; - размер шрифта
+color: #555; } - серый цвет текста
+
+7. ТЕКСТ ВОПРОСА
+.question-text { 
+font-size: 20px; - размер шрифта 20px
+font-weight: bold; - жирный шрифт
+margin-bottom: 25px; - отступ снизу
+color: #333; } - темно-серый цвет
+
+8. КОНТЕЙНЕР ДЛЯ КНОПОК-ОТВЕТОВ
+.options-container { 
+display: flex; - флекс-контейнер
+flex-direction: column; - элементы в столбик
+gap: 10px; - расстояние между кнопками
+margin-bottom: 25px; } - отступ снизу
+
+9. КНОПКИ ВАРИАНТОВ ОТВЕТОВ
+.option-btn { 
+background: #f5f5f5; - светло-серый фон
+border: 1px solid #ccc; - серая рамка
+border-radius: 5px; - скругление
+padding: 12px 15px; - отступы внутри (верх/низ 12, лево/право 15)
+font-size: 15px; - размер текста
+text-align: left; - текст прижат к левому краю
+cursor: pointer; - курсор становится рукой
+font-family: inherit; } - шрифт как у родителя
+
+10. КНОПКИ ПРИ НАВЕДЕНИИ (если не заблокированы)
+.option-btn:hover:not(:disabled) { 
+background: #e8e8e8; } - темнее при наведении
+
+11. ПРАВИЛЬНЫЙ ОТВЕТ (ЗЕЛЕНЫЙ)
+.option-btn.correct { 
+background: #a8e6cf; - светло-зеленый фон
+border-color: #1b8c5e; } - темно-зеленая рамка
+
+12. НЕПРАВИЛЬНЫЙ ОТВЕТ (КРАСНЫЙ)
+.option-btn.wrong { 
+background: #ffaaa5; - светло-красный фон
+border-color: #d9534f; } - темно-красная рамка
+
+13. ЗАБЛОКИРОВАННЫЕ КНОПКИ
+.option-btn:disabled { 
+cursor: default; } - обычный курсор (не рука)
+
+14. ВСЕ КНОПКИ УПРАВЛЕНИЯ (ДАЛЕЕ, РЕЗУЛЬТАТЫ, ЗАНОВО)
+.next-btn, .results-btn, .restart-btn { 
+background: #533483; - фиолетовый фон
+color: white; - белый текст
+border: none; - без рамки
+border-radius: 5px; - скругление
+padding: 12px 20px; - внутренние отступы
+font-size: 16px; - размер шрифта
+cursor: pointer; - курсор-рука
+width: 100%; - ширина на всю
+margin-top: 10px; } - отступ сверху
+
+15. КНОПКИ УПРАВЛЕНИЯ ПРИ НАВЕДЕНИИ
+.next-btn:hover, .results-btn:hover, .restart-btn:hover { 
+background: #3b1e6b; } - темно-фиолетовый
+
+16. КНОПКА РЕЗУЛЬТАТОВ (появляется в конце)
+.results-btn { 
+background: #e94560; - розовый фон
+display: none; } - скрыта по умолчанию
+
+17. КНОПКА РЕЗУЛЬТАТОВ ПРИ НАВЕДЕНИИ
+.results-btn:hover { 
+background: #c72a48; } - темно-розовый
+
+18. БЛОК С РЕЗУЛЬТАТАМИ (появляется после нажатия)
+.results-container { 
+margin-top: 20px; - отступ сверху
+padding: 15px; - внутренние отступы
+background: #f9f9f9; - светло-серый фон
+border-radius: 5px; - скругление
+display: none; } - скрыт по умолчанию
+
+19. ЗАГОЛОВОК "РЕЗУЛЬТАТЫ"
+.results-container h2 { 
+text-align: center; - текст по центру
+margin-bottom: 15px; - отступ снизу
+font-size: 22px; } - размер шрифта
+
+20. БЛОК С ИТОГОВЫМ БАЛЛОМ
+.final-score { 
+font-size: 20px; - размер шрифта
+font-weight: bold; - жирный
+text-align: center; - по центру
+margin-bottom: 20px; - отступ снизу
+padding: 10px; - внутренние отступы
+background: #533483; - фиолетовый фон
+color: white; - белый текст
+border-radius: 5px; } - скругление
+
+21. КОНТЕЙНЕР СО СПИСКОМ ОТВЕТОВ (прокручиваемый)
+.answers-review { 
+max-height: 400px; - максимальная высота
+overflow-y: auto; } - вертикальная прокрутка
+
+22. ОДИН ПУНКТ В СПИСКЕ ОТВЕТОВ
+.review-item { 
+padding: 10px; - внутренние отступы
+margin-bottom: 8px; - отступ снизу
+background: white; - белый фон
+border-left: 3px solid; - левая рамка толщиной 3px
+font-size: 14px; } - размер шрифта
+
+23. ЗЕЛЕНАЯ РАМКА ДЛЯ ПРАВИЛЬНОГО ОТВЕТА В СПИСКЕ
+.review-item.correct-review { 
+border-left-color: #1b8c5e; } - темно-зеленый
+
+24. КРАСНАЯ РАМКА ДЛЯ НЕПРАВИЛЬНОГО ОТВЕТА В СПИСКЕ
+.review-item.wrong-review { 
+border-left-color: #d9534f; } - темно-красный
+
+25. КНОПКА "ЗАНОВО"
+.restart-btn { 
+background: #1b8c5e; - зеленый фон
+margin-top: 15px; } - отступ сверху
+
+26. КНОПКА "ЗАНОВО" ПРИ НАВЕДЕНИИ
+.restart-btn:hover { 
+background: #146b48; } - темно-зеленый
